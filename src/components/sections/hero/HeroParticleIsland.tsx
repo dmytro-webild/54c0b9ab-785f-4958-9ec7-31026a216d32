@@ -10,6 +10,7 @@ type HeroParticleIslandProps = {
   title?: string;
   description?: string;
   primaryButton?: Button;
+  secondaryButton?: Button;
   readoutValue?: number;
   readoutUnit?: string;
   readoutCaption?: string;
@@ -23,9 +24,10 @@ const HeroParticleIsland = ({
   title = "Where Field Science and Land Strategy Meet",
   description = "Know your land precisely. Field sensors, soil science and clear carbon reporting you can take to any auditor.",
   primaryButton = { text: "Let's talk", href: "#contact" },
-  readoutValue = -8.3,
-  readoutUnit = "tCO2e",
-  readoutCaption = "Verified removal 1.2 tCO2e, soil flux 0.57 ppm",
+  secondaryButton,
+  readoutValue,
+  readoutUnit,
+  readoutCaption,
   scrollHint = "Scroll to discover",
   introDelay = 1.4,
   ariaLabel,
@@ -38,10 +40,11 @@ const HeroParticleIsland = ({
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
   const lift = useTransform(scrollYProgress, (p) => `${-115 * Math.min(1, Math.max(0, p / 0.45))}%`);
   const fade = useTransform(scrollYProgress, (p) => 1 - Math.min(1, Math.max(0, p / 0.35)));
-  const value = useMotionValue(reduce ? readoutValue : 0);
+  const value = useMotionValue(reduce || readoutValue === undefined ? (readoutValue ?? 0) : 0);
   const shown = useTransform(value, (v) => v.toFixed(1));
 
   useEffect(() => {
+    if (readoutValue === undefined) return;
     if (reduce) {
       value.set(readoutValue);
       return;
@@ -81,20 +84,34 @@ const HeroParticleIsland = ({
               </div>
             ))}
           </h1>
-          {primaryButton && (
-            <motion.div style={{ opacity: fade }} className="mt-[clamp(1.25rem,2.4vw,2rem)]">
-              <motion.a
-                {...rise(introDelay + 0.3)}
-                href={primaryButton.href}
-                className="btn-secondary gap-[0.75rem] pr-[0.625rem] [--foreground:var(--deep-foreground)] [--primary:var(--deep-foreground)] [--primary-foreground:var(--deep)]"
-              >
-                <p className="btn-label">{primaryButton.text}</p>
-                <div aria-hidden="true" className="grid size-[1.25rem] place-items-center rounded-[calc(var(--radius)*0.5)] bg-accent text-accent-foreground">
-                  <svg viewBox="0 0 12 12" className="size-[0.625rem]" fill="none" stroke="currentColor" strokeWidth="1.5">
-                    <path d="M4.5 2.5 8 6l-3.5 3.5" />
+          {(primaryButton || secondaryButton) && (
+            <motion.div style={{ opacity: fade }} className="mt-[clamp(1.25rem,2.4vw,2rem)] flex flex-wrap items-center gap-[0.75rem]">
+              {primaryButton && (
+                <motion.a
+                  {...rise(introDelay + 0.3)}
+                  href={primaryButton.href}
+                  className="btn-secondary gap-[0.75rem] pr-[0.625rem] [--foreground:var(--deep-foreground)] [--primary:var(--deep-foreground)] [--primary-foreground:var(--deep)]"
+                >
+                  <p className="btn-label">{primaryButton.text}</p>
+                  <div aria-hidden="true" className="grid size-[1.25rem] place-items-center rounded-[calc(var(--radius)*0.5)] bg-accent text-accent-foreground">
+                    <svg viewBox="0 0 12 12" className="size-[0.625rem]" fill="none" stroke="currentColor" strokeWidth="1.5">
+                      <path d="M4.5 2.5 8 6l-3.5 3.5" />
+                    </svg>
+                  </div>
+                </motion.a>
+              )}
+              {secondaryButton && (
+                <motion.a
+                  {...rise(introDelay + 0.35)}
+                  href={secondaryButton.href}
+                  className="btn-primary gap-[0.5rem] bg-accent text-accent-foreground hover:bg-accent/90"
+                >
+                  <svg viewBox="0 0 24 24" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                   </svg>
-                </div>
-              </motion.a>
+                  <p className="btn-label">{secondaryButton.text}</p>
+                </motion.a>
+              )}
             </motion.div>
           )}
         </div>
@@ -113,15 +130,17 @@ const HeroParticleIsland = ({
               />
               <CornerTicks show delay={reduce ? 0 : introDelay + 0.5} />
             </div>
-            <motion.div {...rise(introDelay + 0.7)} className="absolute left-[calc(100%+0.75rem)] top-[55%] flex w-max max-w-[13rem] flex-col items-start gap-[0.5rem]">
-              <div className="flex items-baseline gap-[0.3em] rounded-[calc(var(--radius)*0.5)] bg-deep-foreground px-[0.4rem] py-[0.2rem] font-mono text-[length:0.6875rem] uppercase leading-none tabular-nums text-deep">
-                <motion.p>{shown}</motion.p>
-                <p>{readoutUnit}</p>
-              </div>
-              {readoutCaption && (
-                <p className="hidden max-w-[12rem] rounded-[var(--radius)] bg-[color-mix(in_srgb,var(--deep)_78%,transparent)] px-[0.4rem] py-[0.3rem] font-mono text-[length:0.625rem] uppercase leading-[1.3] text-[color-mix(in_srgb,var(--deep-foreground)_88%,transparent)] backdrop-blur-sm lg:block">{readoutCaption}</p>
-              )}
-            </motion.div>
+            {readoutValue !== undefined && (
+              <motion.div {...rise(introDelay + 0.7)} className="absolute left-[calc(100%+0.75rem)] top-[55%] flex w-max max-w-[13rem] flex-col items-start gap-[0.5rem]">
+                <div className="flex items-baseline gap-[0.3em] rounded-[calc(var(--radius)*0.5)] bg-deep-foreground px-[0.4rem] py-[0.2rem] font-mono text-[length:0.6875rem] uppercase leading-none tabular-nums text-deep">
+                  <motion.p>{shown}</motion.p>
+                  <p>{readoutUnit}</p>
+                </div>
+                {readoutCaption && (
+                  <p className="hidden max-w-[12rem] rounded-[var(--radius)] bg-[color-mix(in_srgb,var(--deep)_78%,transparent)] px-[0.4rem] py-[0.3rem] font-mono text-[length:0.625rem] uppercase leading-[1.3] text-[color-mix(in_srgb,var(--deep-foreground)_88%,transparent)] backdrop-blur-sm lg:block">{readoutCaption}</p>
+                )}
+              </motion.div>
+            )}
           </motion.div>
         </div>
 

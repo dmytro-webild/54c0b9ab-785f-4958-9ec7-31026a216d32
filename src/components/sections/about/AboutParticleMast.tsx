@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -39,9 +39,9 @@ const AboutParticleMast = ({
   label = "Our approach",
   title = "Scientific Credibility for Every Acre",
   items = defaults,
-  scanLabel = "Station 04",
-  scanMeta = "CO2 flux",
-  readout = { label: "Accumulated carbon balance", value: 24.6, suffix: " t" },
+  scanLabel = "Unterallgäu",
+  scanMeta = "Amberg",
+  readout,
   meterValue,
   meterUnit,
   ariaLabel,
@@ -56,17 +56,6 @@ const AboutParticleMast = ({
   const readoutRef = useRef<HTMLDivElement>(null);
   const readoutIn = useInView(readoutRef, { once: true, amount: 0.5 });
   const words = title.split(/\s+/).filter(Boolean);
-
-  useEffect(() => {
-    const el = metaRef.current;
-    if (!el || reduce || !live || meterValue === undefined) return;
-    let v = meterValue;
-    const id = setInterval(() => {
-      v += (Math.random() - 0.5) * 0.02;
-      el.textContent = `${v.toFixed(3)} ${meterUnit ?? ""}`.trim();
-    }, 900);
-    return () => clearInterval(id);
-  }, [live, reduce, meterValue, meterUnit]);
 
   return (
     <section aria-label={ariaLabel ?? title} className={cn("relative z-[1] bg-background py-[var(--section-space)] text-foreground", className)}>

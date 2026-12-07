@@ -1,4 +1,5 @@
 import { Outlet } from "react-router-dom";
+import { Phone } from "lucide-react";
 import NavbarHudBar from "@/components/navbars/NavbarHudBar";
 import FooterFieldWordmark from "@/components/sections/footer/FooterFieldWordmark";
 
@@ -11,24 +12,28 @@ export default function Layout() {
           navItems={[
             {
               name: "Leistungen",
-              href: "#services"
+              href: "/#services"
             },
             {
               name: "Über uns",
-              href: "#about"
+              href: "/#about"
             },
             {
-              name: "Referenzen",
-              href: "#testimonial"
+              name: "Warum uns vertrauen",
+              href: "/#trust"
             },
             {
               name: "FAQ",
-              href: "#faq"
+              href: "/#faq"
+            },
+            {
+              name: "Kontakt & Anfahrt",
+              href: "/#contact"
             }
           ]}
           primaryButton={{
-            text: "Transport anfragen",
-            href: "#contact"
+            text: "Fahrt anfragen",
+            href: "/#contact"
           }}
         />
       </header>
@@ -39,7 +44,7 @@ export default function Layout() {
         <FooterFieldWordmark
           brand="Wolfgang Popp Viehtransport"
           offices={[
-            "Dillishauser Str. 13, 86854 Amberg",
+            "Dillishauser Str. 13, 86854 Amberg bei Buchloe (Landkreis Unterallgäu)",
             "Tel: +49 8241 6373"
           ]}
           columns={[
@@ -48,73 +53,49 @@ export default function Layout() {
               links: [
                 {
                   text: "Startseite",
-                  href: "#hero"
+                  href: "/"
                 },
                 {
                   text: "Leistungen",
-                  href: "#services"
+                  href: "/#services"
                 },
                 {
                   text: "Über uns",
-                  href: "#about"
-                }
-              ]
-            },
-            {
-              title: "Leistungen",
-              links: [
-                {
-                  text: "Rinder- & Viehtransport",
-                  href: "#services"
-                },
-                {
-                  text: "Agrarlogistik Unterallgäu",
-                  href: "#services"
-                },
-                {
-                  text: "Direktabholung ab Hof",
-                  href: "#services"
-                }
-              ]
-            },
-            {
-              title: "Unternehmen",
-              links: [
-                {
-                  text: "Kundenstimmen",
-                  href: "#testimonial"
-                },
-                {
-                  text: "Häufige Fragen",
-                  href: "#faq"
+                  href: "/#about"
                 },
                 {
                   text: "Kontakt & Anfahrt",
-                  href: "#contact"
-                }
-              ]
-            },
-            {
-              title: "Rechtliches",
-              links: [
+                  href: "/#contact"
+                },
                 {
                   text: "Impressum",
-                  href: "#"
+                  href: "/impressum"
                 },
                 {
                   text: "Datenschutz",
-                  href: "#"
+                  href: "/datenschutz"
                 }
               ]
             }
           ]}
-          copyright="© 2026 Wolfgang Popp Viehtransport & Logistik. Alle Rechte vorbehalten."
+          copyright="© 2026 Wolfgang Popp Viehtransport"
           backToTop="Nach oben"
-          imageSrc="https://img.b2bpic.net/free-photo/cows-fence_1308-41454.jpg"
-          imageAlt="Rinderherde auf einer Allgäuer Weide"
+          imageSrc="photo://Rinder auf der Weide im Allgäu"
+          imageAlt="Platzhalter: Rinder auf der Weide - Foto Wolfgang Popp Viehtransport"
           ariaLabel="Fußzeile der Website"
         />
       </footer>
+      {/* Fixed mobile call button */}
+      <div className="fixed bottom-4 right-4 z-40 sm:hidden">
+        <a
+          href="tel:+4982416373"
+          className="flex items-center gap-2 rounded-full bg-accent px-4 py-3 font-medium text-accent-foreground shadow-lg border border-accent/30 transition-transform active:scale-95"
+          aria-label="Anrufen: 08241 6373"
+        >
+          <Phone className="size-4 shrink-0" />
+          <span className="text-sm font-semibold">Anrufen: 08241 6373</span>
+        </a>
+      </div>
     </div>
   );
 }
