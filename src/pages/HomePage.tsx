@@ -46,8 +46,8 @@ export default function HomePage() {
             {
               label: "Agrarlogistik",
               title: "Regionale Logistik im Allgäu",
-              imageSrc: "photo://green hills landscape with cows in the pre-Alps Voralpenland",
-              imageAlt: "Grüne Hügellandschaft mit Kühen im Voralpenland (Platzhalterbild)",
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-sitting-hill-covered-greenery-surrounded-by-grazing-cows-daytime_181624-15570.jpg",
+              imageAlt: "Woman sitting on a hill covered in greenery surrounded by grazing cows at daytime",
               description: "Zuverlässige Transportfahrten für Landwirte und Agrarpartner im Unterallgäu und Umgebung."
             },
             {
