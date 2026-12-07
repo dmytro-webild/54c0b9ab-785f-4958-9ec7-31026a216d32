@@ -40,29 +40,29 @@ export default function HomePage() {
             {
               label: "Viehtransport",
               title: "Fachgerechter Transport von Vieh",
-              imageSrc: "photo://Rinder auf der Weide im Allgäu",
-              imageAlt: "Platzhalter: Rinder auf der Weide - Foto Wolfgang Popp Viehtransport",
+              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-view-cows-grazing-meadow_181624-32922.jpg",
+              imageAlt: "Beautiful view of cows grazing in the meadow",
               description: "Sicherer und schonender Transport für Rinder und andere Nutztiere."
             },
             {
               label: "Agrarlogistik",
               title: "Regionale Logistik im Allgäu",
-              imageSrc: "photo://Allgäuer Landschaft mit Wiesen und Hügeln",
-              imageAlt: "Platzhalter: Allgäuer Landschaft - Foto Wolfgang Popp Viehtransport",
+              imageSrc: "https://img.b2bpic.net/free-photo/view-pyrenees-mountains-aragon_1398-3497.jpg",
+              imageAlt: "view of Pyrenees mountains. Aragon",
               description: "Zuverlässige Transportfahrten für Landwirte und Agrarpartner im Unterallgäu und Umgebung."
             },
             {
               label: "Direktabholung",
               title: "Pünktliche Abholung ab Hof",
-              imageSrc: "photo://Viehtransporter Tiertransport LKW auf dem Land",
-              imageAlt: "Platzhalter: Viehtransporter - Foto Wolfgang Popp Viehtransport",
+              imageSrc: "https://img.b2bpic.net/free-photo/blank-cargo-truck-road_23-2151751321.jpg",
+              imageAlt: "Blank cargo truck on the road",
               description: "Termingerechte und stressfreie Verladung Ihrer Tiere direkt bei Ihrem Betrieb nach Absprache."
             },
             {
               label: "Tierwohl",
               title: "Ruhiger & tiergerechter Umgang",
-              imageSrc: "photo://Rinderherde auf der Weide im Unterallgäu",
-              imageAlt: "Platzhalter: Rinderherde auf der Weide - Foto Wolfgang Popp Viehtransport",
+              imageSrc: "https://img.b2bpic.net/free-photo/white-brown-cow-green-grass-field-daytime_417767-665.jpg",
+              imageAlt: "White and brown cow on green grass field during daytime",
               description: "Erfahrung im ruhigen, tiergerechten Umgang mit Nutztieren auf jeder einzelnen Fahrt."
             }
           ]}
