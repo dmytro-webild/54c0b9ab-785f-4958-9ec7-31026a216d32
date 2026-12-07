@@ -5,7 +5,8 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import CornerTicks from "@/components/kit/CornerTicks";
 import NickhoOdometer from "@/components/kit/NickhoOdometer";
-import ParticleBlock from "@/components/kit/ParticleBlock";
+import InteractiveModelCanvas from "@/components/kit/InteractiveModelCanvas";
+import LivestockTruck from "@/components/models/LivestockTruck";
 import { useKitMotion } from "@/components/kit/kitMotion";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -111,7 +112,7 @@ const AboutParticleMast = ({
               className="relative aspect-square overflow-hidden rounded-[var(--radius-card)] bg-[color-mix(in_oklab,var(--deep),black_60%)] text-deep-foreground lg:aspect-auto lg:h-[min(40rem,74svh)]"
             >
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_55%_at_50%_55%,color-mix(in_oklab,var(--deep),var(--accent)_8%)_0%,transparent_100%)]" />
-              <ParticleBlock role="scan" yaw={-0.3} turn={0.3} fill={0.9} className="absolute inset-0" />
+              <InteractiveModelCanvas model={<LivestockTruck paintColor="rgb(24, 60, 38)" />} autoRotate={0.4} scale={1.15} className="absolute inset-0" />
               <div className="pointer-events-none absolute inset-[clamp(1rem,2.4vw,1.75rem)]">
                 <div className="absolute left-0 top-0 size-[1rem] border-l border-t border-accent" />
                 <div className="absolute right-0 top-0 size-[1rem] border-r border-t border-accent" />

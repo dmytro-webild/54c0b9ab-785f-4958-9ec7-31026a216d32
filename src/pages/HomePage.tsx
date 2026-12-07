@@ -11,7 +11,7 @@ export default function HomePage() {
       <LoaderSignalDot
         readout="Amberg bei Buchloe"
         brand="Wolfgang Popp Viehtransport"
-        introDelay={1.4}
+        introDelay={0.2}
       />
 
       <div id="hero" data-webild-section="HeroParticleIsland" data-webild-section-id="HeroParticleIsland-1" data-section="hero" data-scene>
@@ -27,7 +27,7 @@ export default function HomePage() {
             href: "tel:+4982416373"
           }}
           scrollHint="Mehr erfahren"
-          introDelay={1.4}
+          introDelay={0.2}
         />
       </div>
 

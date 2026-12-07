@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useScroll, useTransform } from "motion/react";
 import CornerTicks from "@/components/kit/CornerTicks";
-import ParticleBlock from "@/components/kit/ParticleBlock";
+import InteractiveModelCanvas from "@/components/kit/InteractiveModelCanvas";
+import LivestockTruck from "@/components/models/LivestockTruck";
 import { useKitMotion } from "@/components/kit/kitMotion";
 
 type Button = { text: string; href: string };
@@ -60,15 +61,19 @@ const HeroParticleIsland = ({
   });
 
   return (
-    <section ref={sectionRef} data-particle="hero" aria-label={ariaLabel ?? title} className={`relative z-[1] lg:h-svh lg:min-h-[40rem] bg-[color-mix(in_oklab,var(--deep),black_72%)] text-deep-foreground ${className ?? ""}`}>
+    <section ref={sectionRef} aria-label={ariaLabel ?? title} className={`relative z-[1] lg:h-svh lg:min-h-[40rem] bg-[color-mix(in_oklab,var(--deep),black_72%)] text-deep-foreground ${className ?? ""}`}>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{ background: "radial-gradient(90% 55% at 62% 58%, color-mix(in oklab, var(--deep), var(--accent) 10%) 0%, color-mix(in oklab, var(--deep), black 15%) 32%, color-mix(in oklab, var(--deep), black 55%) 62%, color-mix(in oklab, var(--deep), black 72%) 100%)" }}
       />
-      <ParticleBlock role="hero" delay={introDelay} fitTo="[data-particle-anchor]" className="absolute inset-0" />
-      <div className="relative mx-auto flex h-full w-[var(--container)] flex-col pt-[clamp(5.5rem,13svh,7.5rem)] pb-[clamp(1.5rem,4svh,2.5rem)] lg:pt-[clamp(6rem,14svh,8.5rem)]">
-        <div data-particle-text className="relative z-[1] flex flex-col items-start">
+      <div className="absolute inset-0 z-0 flex items-center justify-end overflow-hidden lg:pl-[35%]">
+        <div className="h-[24rem] w-full max-w-[44rem] lg:h-[34rem]">
+          <InteractiveModelCanvas model={<LivestockTruck />} autoRotate={0.5} scale={1.1} />
+        </div>
+      </div>
+      <div className="relative mx-auto flex h-full w-[var(--container)] flex-col pt-[clamp(5.5rem,13svh,7.5rem)] pb-[clamp(1.5rem,4svh,2.5rem)] lg:pt-[clamp(6rem,14svh,8.5rem)] pointer-events-none">
+        <div data-particle-text className="relative z-[1] flex flex-col items-start pointer-events-auto">
           <h1 aria-label={title} className="max-w-[10.5em] text-[length:var(--text-display)] leading-[0.98] text-balance">
             {words.map((word, i) => (
               <div key={i} aria-hidden="true" className={`inline-block overflow-hidden pb-[0.15em] -mb-[0.15em] align-top ${i < words.length - 1 ? "mr-[0.24em]" : ""}`}>
@@ -144,7 +149,7 @@ const HeroParticleIsland = ({
           </motion.div>
         </div>
 
-        <div className="relative z-[1] mt-auto flex items-end justify-between gap-[var(--gap)]">
+        <div className="relative z-[1] mt-auto flex items-end justify-between gap-[var(--gap)] pointer-events-auto">
           {description && (
             <motion.div style={{ opacity: fade }}>
               <motion.p {...rise(introDelay + 0.4)} className="max-w-[28rem] text-pretty text-[length:var(--text-body)] leading-[1.2] text-[color-mix(in_srgb,var(--deep-foreground)_88%,transparent)] lg:max-w-[34rem]">
