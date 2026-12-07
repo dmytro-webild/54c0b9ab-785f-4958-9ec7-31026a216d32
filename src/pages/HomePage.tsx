@@ -39,8 +39,8 @@ export default function HomePage() {
             {
               label: "Viehtransport",
               title: "Fachgerechter Transport von Vieh",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-view-cows-grazing-meadow_181624-32922.jpg",
-              imageAlt: "Rinder auf der Weide im Unterallgäu (Platzhalterbild)",
+              imageSrc: "https://img.b2bpic.net/free-photo/old-truck-countryside_1308-41447.jpg",
+              imageAlt: "Old truck in countryside",
               description: "Sicherer und schonender Transport für Rinder und andere Nutztiere."
             },
             {
@@ -53,15 +53,15 @@ export default function HomePage() {
             {
               label: "Direktabholung",
               title: "Pünktliche Abholung ab Hof",
-              imageSrc: "https://img.b2bpic.net/free-photo/blank-cargo-truck-road_23-2151751321.jpg",
-              imageAlt: "Viehtransporter auf der Straße im Allgäu (Platzhalterbild)",
+              imageSrc: "https://img.b2bpic.net/free-photo/man-with-dog-farm_23-2148673048.jpg",
+              imageAlt: "Man with dog at farm",
               description: "Termingerechte und stressfreie Verladung Ihrer Tiere direkt bei Ihrem Betrieb nach Absprache."
             },
             {
               label: "Tierwohl",
               title: "Ruhiger & tiergerechter Umgang",
-              imageSrc: "https://img.b2bpic.net/free-photo/white-brown-cow-green-grass-field-daytime_417767-665.jpg",
-              imageAlt: "Braun-weiße Kuh auf der Weide (Platzhalterbild)",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-farmer-taking-care-his-business_329181-15933.jpg",
+              imageAlt: "Young farmer taking care of his business",
               description: "Erfahrung im ruhigen, tiergerechten Umgang mit Nutztieren auf jeder einzelnen Fahrt."
             }
           ]}
