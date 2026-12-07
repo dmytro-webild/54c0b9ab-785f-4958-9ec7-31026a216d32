@@ -19,10 +19,6 @@ export default function Layout() {
               href: "/#about"
             },
             {
-              name: "Warum uns vertrauen",
-              href: "/#trust"
-            },
-            {
               name: "FAQ",
               href: "/#faq"
             },
@@ -80,8 +76,8 @@ export default function Layout() {
           ]}
           copyright="© 2026 Wolfgang Popp Viehtransport"
           backToTop="Nach oben"
-          imageSrc="https://img.b2bpic.net/free-photo/brown-cow-grazing-grass-covered-hill-near-forest_181624-47746.jpg"
-          imageAlt="Brown cow grazing on the grass-covered hill near the forest"
+          imageSrc="https://img.b2bpic.net/free-photo/herd-cows-grazing-pasture-daytime_181624-17697.jpg"
+          imageAlt="Herd of cows grazing on the pasture during daytime"
           ariaLabel="Fußzeile der Website"
         />
       </footer>

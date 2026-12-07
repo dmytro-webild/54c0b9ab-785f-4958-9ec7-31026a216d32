@@ -1,7 +1,6 @@
 import HeroParticleIsland from "@/components/sections/hero/HeroParticleIsland";
 import ServicesFieldCards from "@/components/sections/features/ServicesFieldCards";
 import AboutParticleMast from "@/components/sections/about/AboutParticleMast";
-import WhyUsSection from "@/components/sections/trust/WhyUsSection";
 import FaqNumberedRows from "@/components/sections/faq/FaqNumberedRows";
 import ContactTickForm from "@/components/sections/contact/ContactTickForm";
 import LoaderSignalDot from "@/components/loaders/LoaderSignalDot";
@@ -40,29 +39,29 @@ export default function HomePage() {
             {
               label: "Viehtransport",
               title: "Fachgerechter Transport von Vieh",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-view-cows-grazing-meadow_181624-32922.jpg",
-              imageAlt: "Beautiful view of cows grazing in the meadow",
+              imageSrc: "https://img.b2bpic.net/free-photo/old-truck-countryside_1308-41447.jpg",
+              imageAlt: "Old truck in countryside",
               description: "Sicherer und schonender Transport für Rinder und andere Nutztiere."
             },
             {
               label: "Agrarlogistik",
               title: "Regionale Logistik im Allgäu",
-              imageSrc: "https://img.b2bpic.net/free-photo/view-pyrenees-mountains-aragon_1398-3497.jpg",
-              imageAlt: "view of Pyrenees mountains. Aragon",
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-sitting-hill-covered-greenery-surrounded-by-grazing-cows-daytime_181624-15570.jpg",
+              imageAlt: "Woman sitting on a hill covered in greenery surrounded by grazing cows at daytime",
               description: "Zuverlässige Transportfahrten für Landwirte und Agrarpartner im Unterallgäu und Umgebung."
             },
             {
               label: "Direktabholung",
               title: "Pünktliche Abholung ab Hof",
-              imageSrc: "https://img.b2bpic.net/free-photo/blank-cargo-truck-road_23-2151751321.jpg",
-              imageAlt: "Blank cargo truck on the road",
+              imageSrc: "https://img.b2bpic.net/free-photo/man-with-dog-farm_23-2148673048.jpg",
+              imageAlt: "Man with dog at farm",
               description: "Termingerechte und stressfreie Verladung Ihrer Tiere direkt bei Ihrem Betrieb nach Absprache."
             },
             {
               label: "Tierwohl",
               title: "Ruhiger & tiergerechter Umgang",
-              imageSrc: "https://img.b2bpic.net/free-photo/white-brown-cow-green-grass-field-daytime_417767-665.jpg",
-              imageAlt: "White and brown cow on green grass field during daytime",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-farmer-taking-care-his-business_329181-15933.jpg",
+              imageAlt: "Young farmer taking care of his business",
               description: "Erfahrung im ruhigen, tiergerechten Umgang mit Nutztieren auf jeder einzelnen Fahrt."
             }
           ]}
@@ -71,32 +70,23 @@ export default function HomePage() {
 
       <div id="about" data-webild-section="AboutParticleMast" data-webild-section-id="AboutParticleMast-1" data-section="about">
         <AboutParticleMast
-          label="Verlässlicher Partner"
-          title="Erfahrung und Tierwohl im Unterallgäu"
+          label="Familienbetrieb"
+          title="Über uns"
+          description="Wolfgang Popp Viehtransport ist ein Familienbetrieb aus Amberg bei Buchloe. Wir transportieren Rinder und andere Nutztiere für Landwirte im Unterallgäu und Umgebung – ruhig, tiergerecht und nach persönlicher Absprache."
           items={[
             {
-              title: "Regionale Verankerung in Amberg bei Buchloe (Landkreis Unterallgäu)"
+              title: "Familienbetrieb aus der Region"
             },
             {
-              title: "Ruhiger und fachgerechter Umgang mit Rindern und anderen Nutztieren"
+              title: "Abholung direkt ab Hof"
             },
             {
-              title: "Familienbetrieb aus der Region mit persönlichem Ansprechpartner"
-            },
-            {
-              title: "Direkte Absprache und Termintreue bei Abholung ab Hof"
+              title: "Tiergerechter Umgang"
             }
           ]}
+          googleReviewLink="[GOOGLE-BEWERTUNGSLINK]"
           scanLabel="Unterallgäu"
           scanMeta="Amberg bei Buchloe"
-        />
-      </div>
-
-      <div id="trust" data-webild-section="WhyUsSection" data-webild-section-id="WhyUsSection-1" data-section="trust">
-        <WhyUsSection
-          tag="Vertrauen & Erfahrung"
-          title="Warum Landwirte uns vertrauen"
-          googleReviewLink="[GOOGLE-BEWERTUNGSLINK]"
         />
       </div>
 

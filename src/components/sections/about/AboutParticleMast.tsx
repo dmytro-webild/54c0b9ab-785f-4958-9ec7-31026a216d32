@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
+import { Star } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import CornerTicks from "@/components/kit/CornerTicks";
@@ -9,13 +10,15 @@ import { useKitMotion } from "@/components/kit/kitMotion";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Point = { title: string };
+type Point = { title: string; description?: string };
 type Readout = { label: string; value: number; suffix?: string };
 
 type AboutParticleMastProps = {
   label?: string;
   title?: string;
+  description?: string;
   items?: Point[];
+  googleReviewLink?: string;
   scanLabel?: string;
   scanMeta?: string;
   readout?: Readout;
@@ -28,19 +31,19 @@ type AboutParticleMastProps = {
 const pad = (n: number) => String(n).padStart(2, "0");
 
 const defaults: Point[] = [
-  { title: "Sensors sample carbon, water and soil every ten seconds" },
-  { title: "Field crews verify every station against lab samples" },
-  { title: "Models are checked against what the ground actually shows" },
-  { title: "Reports follow the standards your auditors already use" },
-  { title: "Every number traces back to a station and a timestamp" },
+  { title: "Familienbetrieb aus der Region" },
+  { title: "Abholung direkt ab Hof" },
+  { title: "Tiergerechter Umgang" },
 ];
 
 const AboutParticleMast = ({
-  label = "Our approach",
-  title = "Scientific Credibility for Every Acre",
+  label = "Über uns",
+  title = "Über uns",
+  description,
   items = defaults,
+  googleReviewLink,
   scanLabel = "Unterallgäu",
-  scanMeta = "Amberg",
+  scanMeta = "Amberg bei Buchloe",
   readout,
   meterValue,
   meterUnit,
@@ -64,7 +67,7 @@ const AboutParticleMast = ({
           initial={reduce ? "show" : "hide"}
           whileInView="show"
           viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-          className="flex flex-col items-start gap-5"
+          className="flex flex-col items-start gap-5 mb-8"
         >
           {label && (
             <motion.div
@@ -87,6 +90,15 @@ const AboutParticleMast = ({
               ))}
             </div>
           </h2>
+          {description && (
+            <motion.p
+              variants={{ hide: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
+              transition={{ duration: kit.base, ease: kit.ease, delay: 0.3 }}
+              className="max-w-[42rem] text-[length:var(--text-body)] leading-relaxed text-muted-foreground"
+            >
+              {description}
+            </motion.p>
+          )}
         </motion.div>
 
         <div className="mt-[clamp(1.5rem,3vw,3rem)] grid grid-cols-1 gap-[var(--gap)] lg:grid-cols-2 lg:items-start">
@@ -137,10 +149,34 @@ const AboutParticleMast = ({
                   className="flex items-start gap-[1rem] rounded-[var(--radius-card)] bg-card p-[clamp(1.25rem,2vw,1.75rem)] text-card-foreground"
                 >
                   <p aria-hidden="true" className="shrink-0 rounded-[var(--radius)] bg-accent px-[0.5rem] py-[0.3125rem] font-mono text-[length:var(--text-label)] leading-none text-accent-foreground">{pad(index + 1)}</p>
-                  <p className="text-balance text-[length:var(--text-body)] leading-[1.25] [overflow-wrap:anywhere]">{point.title}</p>
+                  <div className="flex flex-col gap-1">
+                    <p className="text-balance text-[length:var(--text-h3)] font-semibold leading-[1.25] [overflow-wrap:anywhere]">{point.title}</p>
+                    {point.description && <p className="text-pretty text-[length:var(--text-body)] text-muted-foreground">{point.description}</p>}
+                  </div>
                 </motion.li>
               ))}
             </ol>
+            {googleReviewLink && (
+              <motion.div
+                initial={reduce ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "0px 0px -5% 0px" }}
+                transition={{ duration: kit.base, ease: kit.ease, delay: 0.3 }}
+                className="mt-2"
+              >
+                <a
+                  href={googleReviewLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary group inline-flex items-center gap-[0.75rem]"
+                >
+                  <p className="btn-label">Bewerten Sie uns bei Google</p>
+                  <div aria-hidden="true" className="grid size-5 place-items-center rounded-[calc(var(--radius)*0.5)] bg-accent-foreground text-accent transition-colors duration-[var(--dur-fast)] group-hover:bg-accent group-hover:text-accent-foreground group-focus-visible:bg-accent group-focus-visible:text-accent-foreground">
+                    <Star className="size-3.5 fill-current" />
+                  </div>
+                </a>
+              </motion.div>
+            )}
             {readout && (
               <div ref={readoutRef} className="relative p-[0.5rem]">
                 <CornerTicks show={readoutIn} />

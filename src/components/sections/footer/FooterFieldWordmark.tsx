@@ -35,8 +35,8 @@ const FooterFieldWordmark = ({
   ],
   copyright = "2025 Mossline. All rights reserved",
   backToTop = "Back to top",
-  imageSrc = "https://images.pexels.com/photos/2108845/pexels-photo-2108845.jpeg?auto=compress&cs=tinysrgb&w=1600",
-  imageAlt = "",
+  imageSrc = "https://img.b2bpic.net/free-photo/agricultural-silos-building-exterior_146671-19370.jpg",
+  imageAlt = "Agricultural Silos. Building Exterior.",
   ariaLabel = "Site footer",
   className,
 }: FooterFieldWordmarkProps) => {
