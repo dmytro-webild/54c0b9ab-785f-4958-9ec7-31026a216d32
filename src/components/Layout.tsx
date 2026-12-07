@@ -76,8 +76,8 @@ export default function Layout() {
           ]}
           copyright="© 2026 Wolfgang Popp Viehtransport"
           backToTop="Nach oben"
-          imageSrc="https://img.b2bpic.net/free-photo/brown-cow-grazing-grass-covered-hill-near-forest_181624-47746.jpg"
-          imageAlt="Braune Kuh auf grünem Hügel am Waldrand im Allgäu (Platzhalterbild)"
+          imageSrc="https://img.b2bpic.net/free-photo/herd-cows-grazing-pasture-daytime_181624-17697.jpg"
+          imageAlt="Herd of cows grazing on the pasture during daytime"
           ariaLabel="Fußzeile der Website"
         />
       </footer>
